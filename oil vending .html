@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Oil Vending Machine</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      color: #333;
+    }
+    header {
+      background: #0066cc;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav {
+      background: #004080;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #004080;
+    }
+    .pricing-table {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .price-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 1rem;
+      flex: 1 1 200px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .price-card h3 {
+      margin: 0.5rem 0;
+      color: #0066cc;
+    }
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    .map-container {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    iframe {
+      width: 100%;
+      max-width: 600px;
+      height: 300px;
+      border: none;
+    }
+    .calculator {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      margin: auto;
+    }
+    input[type="number"] {
+      padding: 0.5rem;
+      width: 100%;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    button {
+      background: #0066cc;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+    button:hover {
+      background: #004080;
+    }
+    .result {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #004080;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Campus Oil Vending Machine</h1>
+    <p>Fresh, affordable cooking oil near your hostel</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#calculator">Refill Calculator</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      Our self-service oil vending machine is located just outside the university hostel.
+      It provides clean and affordable cooking oil, available 24/7 for students and residents.
+      Bring your container, select the quantity, and refill instantly.
+    </p>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <div class="pricing-table" id="pricing-table">
+      <!-- Pricing will be injected here -->
+    </div>
+  </section>
+
+  <section id="calculator">
+    <h2>Refill Calculator</h2>
+    <div class="calculator">
+      <label for="litres">Enter quantity (in litres):</label>
+      <input type="number" id="litres" min="0.1" step="0.1" placeholder="e.g., 1.5" />
+      <button onclick="calculatePrice()">Calculate Price</button>
+      <div class="result" id="result"></div>
+    </div>
+  </section>
+
+  <section id="location">
+    <h2>Location</h2>
+    <p>Find us right next to the University Hostel Main Gate.</p>
+    <div class="map-container">
+      <!-- Replace with your actual Google Maps link -->
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d..."></iframe>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      For support or feedback, reach us at:<br>
+      📞 +91-9876543210<br>
+      📧 campusoil@example.com
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Campus Oil Vending Machine | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Centralized pricing data
+    const pricing = {
+      "500 ml": 50,
+      "1 Litre": 95,
+      "2 Litres": 185
+    };
+
+    // Render pricing table
+    const pricingTable = document.getElementById("pricing-table");
+    Object.keys(pricing).forEach(size => {
+      const card = document.createElement("div");
+      card.className = "price-card";
+      card.innerHTML = `<h3>${size}</h3><p>₹${pricing[size]}</p>`;
+      pricingTable.appendChild(card);
+    });
+
+    // Calculator (uses 1L base rate)
+    function calculatePrice() {
+      const litres = document.getElementById("litres").value;
+      const ratePerLitre = pricing["1 Litre"]; 
+      if (litres && litres > 0) {
+        const cost = (litres * ratePerLitre).toFixed(2);
+        document.getElementById("result").innerText = `Total Price: ₹${cost}`;
+      } else {
+        document.getElementById("result").innerText = "Please enter a valid quantity.";
+      }
+    }
+  </script>
+
+</body>
+</html>
+<!-- Somewhere in your HTML file, like in the footer -->
+<footer>
+  <p>Contact us: <a href="tel:0724724718">0724724718</a></p>
+</footer>
